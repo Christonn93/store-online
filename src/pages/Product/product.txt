@@ -41,7 +41,7 @@ const red = {
 
 const Product = () => {
  let { id } = useParams();
- const { data, isLoading, isError } = ApiHook(`https://api.noroff.dev/api/v1/online-shop/${id}`);
+ const { data, isLoading, isError } = ApiHook(`https://fakestoreapi.noksha.dev/api/${id}`);
 
  // Setting up the cart function's
  const cart = useContext(CartContext);

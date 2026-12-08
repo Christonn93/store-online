@@ -4,7 +4,7 @@ import ErrorResponse from "../utils/ErrorResponse";
 
 const Products = () => {
  // Fetching the data
- const { data, isLoading, isError } = ApiHook("https://fakestoreapi.noksha.dev/api/products");
+ const { data, isLoading, isError } = ApiHook("https://v2.api.noroff.dev/online-shop");
 
  // Displaying loading div
  if (isLoading) {

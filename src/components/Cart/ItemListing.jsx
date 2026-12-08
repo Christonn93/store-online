@@ -35,7 +35,7 @@ export const itemPrice = (data, productAmount) => {
  * @returns ItemListing
  */
 const ItemListing = ({ id }) => {
- const { data } = ApiHook(`https://api.noroff.dev/api/v1/online-shop/${id}`);
+ const { data } = ApiHook(`https://v2.api.noroff.dev/online-shop/${id}`);
  const cart = useContext(CartContext);
  const productAmount = cart.getProductAmount(id);
 

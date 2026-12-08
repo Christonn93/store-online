@@ -43,7 +43,7 @@ const cartSlice = createSlice({
 export const { addItem, removeItem } = cartSlice.actions;
 
 export function CartProvider({ children }) {
-  const { data } = ApiHook("https://api.noroff.dev/api/v1/online-shop");
+  const { data } = ApiHook("https://v2.api.noroff.dev/online-shop");
 
   function getProductAmount(id) {
     const item = state.find((el) => el.id === id);

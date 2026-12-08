@@ -1,10 +1,11 @@
 import { useParams } from "react-router-dom";
 import LoadingAnimation from "../utils/LoadingAnimation";
 import ErrorResponse from "../utils/ErrorResponse";
+import ApiHook from "./ApiHooks";
 
 const ProductFetch = () => {
  let { id } = useParams();
- const { data, isLoading, isError } = ApiHook(`https://fakestoreapi.noksha.dev/api/products/${id}`);
+ const { data, isLoading, isError } = ApiHook(`https://v2.api.noroff.dev/online-shop/${id}`);
 
  // Displaying loading div
  if (isLoading) {

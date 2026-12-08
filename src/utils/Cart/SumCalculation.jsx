@@ -7,7 +7,7 @@ import ApiHook from "../../api/ApiHooks";
  * @returns 
  */
 const SumCalculation = ({ id }) => {
- const { data } = ApiHook(`https://api.noroff.dev/api/v1/online-shop/${id}`);
+ const { data } = ApiHook(`https://v2.api.noroff.dev/online-shop/${id}`);
 
  const allNum = [];
  const numbers = data.map((e) => e.discountedPrice);

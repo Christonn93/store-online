@@ -25,9 +25,13 @@ import { updateHead } from "../../js/headUpdater";
  */
 const Home = () => {
  const [search, setSearch] = useState("");
- const { data, isLoading, isError } = ApiHook("https://api.noroff.dev/api/v1/online-shop");
+ const { data, isLoading, isError } = ApiHook("https://v2.api.noroff.dev/online-shop");
 
  updateHead("Home", "Store Online home page. We offer a range of items that will suite your needs");
+
+ const products = Array.isArray(data) ? data : [];
+ const query = search.trim().toLowerCase();
+ const filteredProducts = products.filter((product) => product.title.toLowerCase().includes(query));
 
  return (
   <Container
@@ -41,7 +45,7 @@ const Home = () => {
     <HomeContent />
     <Divider />
     <h2>Our products</h2>
-    <SearchBar searchInput={search} setSearchInput={setSearch} data={data} />
+    <SearchBar searchInput={search} setSearchInput={setSearch} data={products} />
     <Box sx={{ flexGrow: 1 }}>
      {isLoading ? (
       <Loading />
@@ -49,15 +53,11 @@ const Home = () => {
       <ErrorFeedback title="Obs, there is a bug in the system" body="We could not load your data. Please try again later" variant="outlined" />
      ) : (
       <Grid container spacing={2} columns={{ xs: 2, md: 12 }} rowSpacing={3} justifyContent={{ xs: "center", md: "start" }} alignItems="center">
-       {data
-        .filter((product) => {
-         return search.toLowerCase() === product.title.toLowerCase() ? product : product.title.toLowerCase().includes(search);
-        })
-        .map((product) => (
-         <Grid item xs={2} sm={4} md={4} key={product.id}>
-          <ProductCard product={product} />
-         </Grid>
-        ))}
+       {filteredProducts.map((product) => (
+        <Grid item xs={2} sm={4} md={4} key={product.id}>
+         <ProductCard product={product} />
+        </Grid>
+       ))}
       </Grid>
      )}
     </Box>

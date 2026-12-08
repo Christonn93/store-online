@@ -5,8 +5,8 @@ This project is based on course assignment during JavaScript framework class at 
 
 ## Brief
 
-The API you are using for this brief is: <https://api.noroff.dev/api/v1/online-shop>
-You can find individual items by appending a product ID at the end of the API URL e.g. <https://api.noroff.dev/api/v1/online-shop/f99cafd2-bd40-4694-8b33-a6052f36b435>
+The API you are using for this brief is: <https://fakestoreapi.noksha.dev/api>
+You can find individual items by appending a product ID at the end of the API URL e.g. <https://fakestoreapi.noksha.dev/api/f99cafd2-bd40-4694-8b33-a6052f36b435>
 You are tasked with build out the following pages for an eCom store:
 
 1. Homepage

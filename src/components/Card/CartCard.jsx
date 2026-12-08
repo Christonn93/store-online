@@ -22,7 +22,7 @@ import { CartContext } from "../../context/cartContext";
  * @returns a card to list in the cart
  */
 const CartCard = ({ id }) => {
- const { data } = ApiHook(`https://api.noroff.dev/api/v1/online-shop/${id}`);
+ const { data } = ApiHook(`https://v2.api.noroff.dev/online-shop/${id}`);
  const cart = useContext(CartContext);
  const productAmount = cart.getProductAmount(id);
 

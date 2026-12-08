@@ -1,57 +1,84 @@
 // Importing React
-import React, { useContext } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 // Importing MUI
-import { CardActions, Card, CardContent, Typography } from "@mui/material";
+import { Card, CardActionArea, CardContent, CardMedia, Typography, Box, Rating } from "@mui/material";
 
-// Importing context
-import { CartContext } from "../../context/cartContext";
-
-// Importing components
-import CardButton from "../Button/CardButton";
-import CardImage from "../Image/CardImage";
-import CardPrice from "../Price/CardPrice";
-
-// Importing style
-import { linkStyle } from "../../layout/CustomStyling";
+const PLACEHOLDER =
+ "data:image/svg+xml;utf8," +
+ encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#2b2b2b"/><text x="50%" y="50%" fill="#888" font-family="sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle">No image</text></svg>`
+ );
 
 /**
- * ProductCard
+ * Card showing a short summary of a product.
  *
- * @param {*} { product }
- * @returns UI for product card
+ * @param {object} props
+ * @param {object} props.product Product from the api
+ * @returns Product card
  */
 const ProductCard = ({ product }) => {
- // Setting up the cart function's
- const cart = useContext(CartContext);
- const productAmount = cart.getProductAmount(product.id);
+ const { id, title, price, discountedPrice, rating } = product;
+ const [imageFailed, setImageFailed] = useState(false);
+
+ // v2 api: image.url — v1 / normalized: imageUrl
+ const src = product.image?.url ?? product.imageUrl ?? "";
+ const alt = product.image?.alt || title;
+
+ const hasDiscount = discountedPrice < price;
+ const discountPercent = hasDiscount ? Math.round(((price - discountedPrice) / price) * 100) : 0;
+
  return (
-  <Card
-   sx={{
-    maxWidth: 300,
-    overflow: "visible",
-    textAlign: "start",
-    backgroundColor: "whitesmoke",
-   }}
-   key={product.id}
-  >
-   <Link to={`/product/${product.id}`} style={linkStyle}>
-    {product.discountedPrice < product.price ? <CardImage product={product} state={true} /> : <CardImage product={product} state={false} />}
-    <CardContent>
-     <Typography gutterBottom variant="h4" component="div">
-      {product.title}
-     </Typography>
-     {product.discountedPrice < product.price ? <CardPrice product={product} state={true} /> : <CardPrice product={product} state={false} />}
-    </CardContent>
-   </Link>
-   <CardActions>
-    {productAmount > 0 ? (
-     <CardButton product={product} productAmount={productAmount} cart={cart} state={true} />
-    ) : (
-     <CardButton product={product} productAmount={productAmount} cart={cart} state={false} />
+  <Card sx={{ height: "100%", position: "relative" }}>
+   <CardActionArea component={Link} to={`/product/${id}`} sx={{ height: "100%" }}>
+    {hasDiscount && (
+     <Box
+      sx={{
+       position: "absolute",
+       top: 8,
+       right: 8,
+       px: 1,
+       py: 0.5,
+       bgcolor: "error.main",
+       color: "error.contrastText",
+       borderRadius: 1,
+       fontSize: 14,
+       fontWeight: "bold",
+       zIndex: 1,
+      }}
+     >
+      -{discountPercent}%
+     </Box>
     )}
-   </CardActions>
+
+    <CardMedia
+     component="img"
+     height="220"
+     image={imageFailed || !src ? PLACEHOLDER : src}
+     alt={alt}
+     loading="lazy"
+     onError={() => setImageFailed(true)}
+     sx={{ objectFit: "cover" }}
+    />
+
+    <CardContent>
+     <Typography gutterBottom variant="h6" component="h3" noWrap>
+      {title}
+     </Typography>
+     <Rating value={rating ?? 0} precision={0.5} readOnly size="small" />
+     <Box sx={{ mt: 1, display: "flex", gap: 1, justifyContent: "center", alignItems: "baseline" }}>
+      <Typography variant="subtitle1" fontWeight="bold">
+       {discountedPrice} kr
+      </Typography>
+      {hasDiscount && (
+       <Typography variant="body2" color="text.secondary" sx={{ textDecoration: "line-through" }}>
+        {price} kr
+       </Typography>
+      )}
+     </Box>
+    </CardContent>
+   </CardActionArea>
   </Card>
  );
 };

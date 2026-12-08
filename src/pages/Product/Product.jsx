@@ -8,6 +8,7 @@ import { Box, Container } from "@mui/material";
 // Importing components
 import ProductDetails from "../../components/Product/ProductDetails";
 import Loading from "../../components/Loading/Loading";
+import ErrorFeedback from "../../components/Feedback/ErrorFeedback";
 
 // Importing utils
 import BasicBreadcrumbs from "../../components/Breadcrumbs/BreadCrumb";
@@ -19,23 +20,36 @@ import ApiHook from "../../api/ApiHooks";
 import { CartContext } from "../../context/cartContext";
 
 /**
- * 
+ * Product page.
+ *
  * @returns UI for product page
  */
 const Product = () => {
- let { id } = useParams();
- const { data, isLoading, isError } = ApiHook(`https://api.noroff.dev/api/v1/online-shop/${id}`);
+ const { id } = useParams();
+ const { data, isLoading, isError } = ApiHook(`https://v2.api.noroff.dev/online-shop/${id}`);
 
- // Setting up the cart function's
+ // Setting up the cart functions
  const cart = useContext(CartContext);
- const productAmount = cart.getProductAmount(data.id);
+
+ // The hook starts with [] so only treat data as a product once it has an id
+ const product = data && !Array.isArray(data) && data.id ? data : null;
+ const productAmount = product ? cart.getProductAmount(product.id) : 0;
 
  return (
   <Box>
    <Container sx={{ mb: 3 }}>
-    <BasicBreadcrumbs title={data.title} page={data.title} description={data.description} />
+    <BasicBreadcrumbs title={product?.title ?? ""} page={product?.title ?? ""} description={product?.description ?? ""} />
    </Container>
-   {isLoading ? <Loading /> : <ProductDetails data={data} isError={isError} productAmount={productAmount} cart={cart} />}
+
+   {isLoading ? (
+    <Loading />
+   ) : isError || !product ? (
+    <Container>
+     <ErrorFeedback title="Obs, there is a bug in the system" body="We could not load this product. Please try again later" variant="outlined" />
+    </Container>
+   ) : (
+    <ProductDetails data={product} isError={isError} productAmount={productAmount} cart={cart} />
+   )}
   </Box>
  );
 };
